@@ -1,5 +1,6 @@
 // 3D sahnalar uchun umumiy qism: renderer, studiya yorug'ligi, scroll o'lchovi
 import * as THREE from "three";
+import { hand } from "./hand";
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = t => t * t * (3 - 2 * t);
@@ -58,13 +59,13 @@ export async function mount(host, build, { progress, still }) {
   let dpr = Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.8 : 2); renderer.setPixelRatio(dpr); renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 400), ctx = { renderer, scene, camera, wide: true, w: 1, h: 1, still };
   let raf = 0, was = 0, slow = 0, dead = false, p = progress(), seen = false, act = null;
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 }, gone = new AbortController();
+  const mouse = { x: 0, y: 0, tx: 0, ty: 0, spin: 0 }, gone = new AbortController(), held = still ? null : hand(host, gone.signal);
   const fit = () => {
     const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    ctx.w = w; ctx.h = h; ctx.wide = w >= h; const intro = host.parentElement.querySelector(".intro"); ctx.top = intro ? (intro.offsetTop + intro.offsetHeight) / h : 0.4; // sarlavha tugagan joy
+    ctx.w = w; ctx.h = h; ctx.wide = w >= h; const intro = host.parentElement.querySelector(".intro"); ctx.top = intro ? (intro.offsetTop + intro.offsetHeight) / h : 0.4; ctx.low = Math.max(0, ...[...host.parentElement.querySelectorAll(".beat")].map(e => e.offsetTop + e.offsetHeight)) / h; ctx.head = Math.max(0, ...[...host.parentElement.querySelectorAll(".beat.top")].map(e => e.offsetTop + e.offsetHeight)) / h; // matnlar tugagan joy
     renderer.setSize(w, h, false); camera.aspect = w / h;
     // Past telefonda matn ko'proq joy oladi, sahna pastga suriladi
-    const drop = w < 700 && h > w ? clamp((2.16 - h / w) * 0.24, 0, 0.11) : 0; if (drop) camera.setViewOffset(w, h, 0, -h * drop, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); act?.size?.(w, h); if (act && !raf) draw(0);
+    const drop = !ctx.framed && w < 700 && h > w ? clamp((2.16 - h / w) * 0.24, 0, 0.11) : 0; if (drop) camera.setViewOffset(w, h, 0, -h * drop, w, h); else camera.clearViewOffset(); camera.updateProjectionMatrix(); act?.size?.(w, h); if (act && !raf) draw(0);
   };
   const draw = t => { act.frame(p, t, mouse); if (ctx.render) ctx.render(); else renderer.render(scene, camera); };
   const loop = now => {
@@ -73,6 +74,7 @@ export async function mount(host, build, { progress, still }) {
     // Kuchsiz qurilmada tiniqlik bosqichma-bosqich kamayadi, harakat silliq qoladi
     slow = dt > 0.034 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && dpr > 1) { slow = 0; dpr = Math.max(1, dpr - 0.4); renderer.setPixelRatio(dpr); fit(); }
     p += (to - p) * (1 - Math.exp(-dt * 9)); if (Math.abs(to - p) < 1e-4) p = to;
+    if (held) mouse.spin = held.step(dt);
     mouse.x += (mouse.tx - mouse.x) * 0.06; mouse.y += (mouse.ty - mouse.y) * 0.06; draw(now / 1000);
   };
   const ro = new ResizeObserver(fit), io = new IntersectionObserver(([e]) => {

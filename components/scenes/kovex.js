@@ -5,7 +5,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { track, span, picture, studioEnv, canvasTexture, slab } from "./kit";
-import { phone } from "./device";
+import { phone, PHONE, FOOT } from "./device";
 
 const PI = Math.PI;
 function truck() {
@@ -75,7 +75,7 @@ export default async function build(ctx) {
   const N = 60, post = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.8, 0.1), new THREE.MeshStandardMaterial({ color: "#8a8fa0", metalness: 0.7, roughness: 0.4 }), N), o = new THREE.Object3D(); post.frustumCulled = false; scene.add(post);
   const rail = new THREE.Mesh(new THREE.BoxGeometry(700, 0.26, 0.06), new THREE.MeshStandardMaterial({ color: "#aab0c2", metalness: 0.85, roughness: 0.32 })); rail.position.set(0, 0.68, -8.6); scene.add(rail);
   const PN = 9, poles = Array.from({ length: PN }, () => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: "#2a2d3a", roughness: 0.5, metalness: 0.6 }), a = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.11, 9, 10), m), b = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 2.4), m), c = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.8), new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#ffd9a0", emissiveIntensity: 5 })); a.position.y = 4.5; b.position.set(0, 9, 1.1); c.position.set(0, 8.93, 2.2); g.add(a, b, c); g.position.z = -9.4; scene.add(g); return g; });
-  const T = truck(); scene.add(T.g); T.g.position.x = 2.6;
+  const T = truck(); scene.add(T.g); T.g.position.x = 2.6; T.g.updateMatrixWorld(true); const long = new THREE.Box3(); T.g.traverse(o => { if (o.isMesh && !o.material.transparent) long.expandByObject(o); }); /* faralar nuri hisobga kirmaydi */ const half = (long.max.x - long.min.x) / 2, mid = (long.max.x + long.min.x) / 2;
   const ph = phone(shot, { frame: "#c9ced8", back: "#0a3fd8" });
   // Telefon alohida qatlamda: trassa xiralashadi, ekran esa tiniq qoladi
   const front = new THREE.Scene(), lens = new THREE.PerspectiveCamera(30, 1, 0.1, 20), veil = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ color: "#04060f", transparent: true, opacity: 0 })); veil.position.z = -12; front.environment = scene.environment; front.add(ph, veil);
@@ -89,16 +89,23 @@ export default async function build(ctx) {
       T.wheels.forEach(w => { w.rotation.z = -way / 0.54; }); T.g.position.y = ctx.still ? 0 : Math.sin(t * 9) * 0.006; T.lights(span(p, 0.02, 0.1));
       for (let i = 0; i < N; i++) { o.position.set(150 - (i * 5 + way) % 300, 0.4, -8.6); o.updateMatrix(); post.setMatrixAt(i, o.matrix); } post.instanceMatrix.needsUpdate = true;
       poles.forEach((g, i) => { g.position.x = 170 - (i * 38 + way) % (PN * 38); });
+      // Yondan ko'rinishda mashina ekran eniga to'liq sig'adigan masofa
+      const far = half / (0.86 * Math.tan(PI / 12) * ctx.w / ctx.h) + 1.5;
+      const back = Math.max(31, far * 1.06);
       const v = track(p, ctx.wide ? [
-        [0, [23, 1, 8.5, 3.2, 4.9, 0]], [0.17, [21.5, 1.3, 10.5, 2.6, 4.7, 0]], [0.36, [4, 2.8, 31, -0.6, 4.4, 0]], [0.5, [-1, 2.8, 31, -2.4, 4.4, 0]],
+        [0, [23, 1, 8.5, 3.2, 4.9, 0]], [0.17, [21.5, 1.3, 10.5, 2.6, 4.7, 0]], [0.36, [mid + 3, 2.8, back, mid + 0.3, 4.4, 0]], [0.5, [mid - 1.5, 2.8, back, mid - 0.3, 4.4, 0]],
         [0.68, [-20, 8.4, 19, 2.6, 3.4, 0]], [0.78, [-18, 8.8, 20, 2.6, 3.5, 0]], [0.95, [15, 3.2, 17, 5.6, 2.4, 0]],
       ] : [
-        [0, [24, 1.1, 8, 4, 4.4, 0]], [0.16, [22, 1.4, 11, 3, 4.2, 0]], [0.36, [10, 3.4, 34, 1, 6, 0]], [0.5, [2, 3.4, 36, -1, 6, 0]],
+        [0, [24, 1.1, 8, 4, 4.4, 0]], [0.16, [22, 1.4, 11, 3, 4.2, 0]], [0.36, [mid + far * 0.5, 3.4, far * 0.8, mid + 0.9, far * 0.12, 0]], [0.5, [mid + far * 0.24, 3.4, far * 0.97, mid + 0.4, far * 0.13, 0]],
         [0.68, [-26, 14, 24, 2, 3.4, 0]], [0.78, [-24, 14, 25, 2, 3.4, 0]], [0.95, [26, 5, 22, 3, 5, 0]],
       ]);
-      camera.position.set(v[0] + m.x * 0.25, v[1] - m.y * 0.12, v[2]); camera.lookAt(look.set(v[3], v[4], v[5]));
-      const q = span(p, 0.82, 0.97); ph.visible = q > 0.005; veil.material.opacity = (ctx.wide ? 0.9 : 0.72) * q; ph.scale.setScalar(ctx.wide ? 1 : 0.86);
-      ph.position.set(ctx.wide ? 1.55 : 0, (ctx.wide ? -0.05 : -0.95) - (1 - q) * 4.4, -7.2); ph.rotation.set(0.03 + m.y * 0.04, -0.36 + (1 - q) * 1.4 + m.x * 0.08, 0.03);
+      // Qo'l bilan surilganda kamera mashina atrofida buriladi
+      const turn = -Math.sin(m.spin) * 0.5, dx = v[0] - v[3], dz = v[2] - v[5];
+      camera.position.set(v[3] + dx * Math.cos(turn) + dz * Math.sin(turn) + m.x * 0.25, v[1] - m.y * 0.12, v[5] - dx * Math.sin(turn) + dz * Math.cos(turn)); camera.lookAt(look.set(v[3], v[4], v[5]));
+      const q = span(p, 0.82, 0.97); ph.visible = q > 0.005; veil.material.opacity = (ctx.wide ? 0.9 : 0.72) * q; 
+      // Telefon o'ng chetdan aylanib kiradi va bo'sh joyga to'liq sig'adi
+      const { wide } = ctx, A = ctx.w / ctx.h, H = 7.2 * 2 * Math.tan(PI / 12), low = wide && ctx.h < 541, a = wide ? 78 / ctx.h : ctx.low + 0.025, b = wide ? 0.955 : FOOT(ctx), S = Math.min((b - a) * H * 0.93 / PHONE.h, 0.6 * A * H / PHONE.w), X = wide ? ((low ? 0.6 : 0.7) - 0.5) * A * H : 0; ph.scale.setScalar(S);
+      ph.position.set(X + (1 - q) * (A * H * 0.5 + 1.6), (0.5 - (a + b) / 2) * H, -7.2); ph.rotation.set(0.03 + m.y * 0.04, -0.3 + (1 - q) * 2.6 + m.x * 0.08 + m.spin * q, 0.03);
     },
   };
 }

@@ -25,12 +25,20 @@ export function phone(screen, { frame = "#b9b4bd", back = "#4a1a7c" } = {}) {
   return g;
 }
 
-export function laptop(screen) {
+// Ko'rish burchagi 26 daraja: d masofada ekran balandligi TAN * d ga teng
+export const TAN = 2 * Math.tan(Math.PI * 13 / 180);
+// Kamera nishon atrofida: masofa, balandlik va yon burchak; fx, fy nishonning ekrandagi o'rni (0..1)
+export function pose(ctx, [d, el, az, fx, fy, tx, ty, tz], m) {
+  const { camera, w, h } = ctx, a = az - m.x * 0.03, e = el + m.y * 0.02;
+  camera.position.set(tx + d * Math.sin(a) * Math.cos(e), ty + d * Math.sin(e), tz + d * Math.cos(a) * Math.cos(e)); camera.lookAt(tx, ty, tz);
+  camera.setViewOffset(w, h, -w * (fx - 0.5), -h * (fy - 0.5), w, h);
+}
+export function laptop(screen, body = "#eceef2") {
   const W = 3.12, D = 2.16, H = 0.07, g = new THREE.Group();
-  const alu = new THREE.MeshPhysicalMaterial({ color: "#eceef2", metalness: 0.92, roughness: 0.36 }), dark = new THREE.MeshStandardMaterial({ color: "#0b0c10", roughness: 0.55, metalness: 0.1 }), glass = new THREE.MeshPhysicalMaterial({ color: "#030305", roughness: 0.08, clearcoat: 1 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: body, metalness: 0.92, roughness: 0.36 }), dark = new THREE.MeshStandardMaterial({ color: "#0b0c10", roughness: 0.55, metalness: 0.1 }), glass = new THREE.MeshPhysicalMaterial({ color: "#030305", roughness: 0.08, clearcoat: 1 });
   const base = new THREE.Mesh(slab(W, D, H, 0.12, 0.018), alu); base.rotation.x = -Math.PI / 2; base.position.y = H / 2; base.castShadow = true; g.add(base);
   const well = new THREE.Mesh(roundPlane(2.72, 1.02, 0.05), dark); well.rotation.x = -Math.PI / 2; well.position.set(0, H + 0.001, -0.36); g.add(well);
-  const pad = new THREE.Mesh(roundPlane(1.16, 0.72, 0.05), new THREE.MeshPhysicalMaterial({ color: "#dcdfe5", metalness: 0.9, roughness: 0.42 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, H + 0.0012, 0.62); g.add(pad);
+  const pad = new THREE.Mesh(roundPlane(1.16, 0.72, 0.05), new THREE.MeshPhysicalMaterial({ color: body, metalness: 0.9, roughness: 0.42 })); pad.rotation.x = -Math.PI / 2; pad.position.set(0, H + 0.0012, 0.62); g.add(pad);
   // Klavishlar
   const rows = [[14, 0.13], [14, 0.17], [14, 0.17], [13, 0.17], [12, 0.17], [8, 0.17]], keys = []; let z = -0.82;
   for (const [n, kh] of rows) { const kw = 2.66 / n; for (let i = 0; i < n; i++) keys.push([-1.33 + kw * (i + 0.5), z + kh / 2, kw - 0.022, kh - 0.022]); z += kh; }
@@ -46,3 +54,17 @@ export function laptop(screen) {
   g.userData = { lid, face, open(k) { lid.rotation.x = Math.PI / 2 - k * (Math.PI / 2 + 0.24); } };
   return g;
 }
+
+// Nuqtalar to'plamini ekranning berilgan to'rtburchagiga sig'diradi: [x0, y0, x1, y1], 0..1. Masofani o'zi topadi
+const _v = new THREE.Vector3(), _c = new THREE.Vector3();
+export function frameBox(ctx, [el, az], pts, [x0, y0, x1, y1]) {
+  const { camera, w, h } = ctx; _c.set(0, 0, 0); for (const q of pts) _c.add(_v.set(...q)); _c.divideScalar(pts.length); camera.clearViewOffset();
+  let d = 12, box; for (let i = 0; i < 6; i++) {
+    camera.position.set(_c.x + d * Math.sin(az) * Math.cos(el), _c.y + d * Math.sin(el), _c.z + d * Math.cos(az) * Math.cos(el)); camera.lookAt(_c); camera.updateMatrixWorld(); box = [9, 9, -9, -9];
+    for (const q of pts) { _v.set(...q).project(camera); const x = (_v.x + 1) / 2, y = (1 - _v.y) / 2; box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)]; }
+    d *= Math.max((box[2] - box[0]) / (x1 - x0), (box[3] - box[1]) / (y1 - y0));
+  }
+  camera.setViewOffset(w, h, w * ((box[0] + box[2]) / 2 - (x0 + x1) / 2), h * ((box[1] + box[3]) / 2 - (y0 + y1) / 2), w, h);
+}
+// Telefon uchun bo'sh joy: tepada menyu yoki matn, pastda "Pastda" tugmasi
+export const FOOT = ctx => 1 - 90 / ctx.h;

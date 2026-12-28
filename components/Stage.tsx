@@ -23,5 +23,5 @@ export default function Stage({ scene, label, still = 0.36 }: Props) {
     io.observe(host);
     return () => { gone = true; io.disconnect(); stopBeats?.(); end?.(); host.classList.remove("live"); };
   }, [scene, still]);
-  return <div ref={ref} className={`stage stage-${scene}`} role="img" aria-label={label} />;
+  return <div ref={ref} className={`stage stage-${scene}`} role="img" aria-label={label}><svg className="turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c0 2.200-4 4-9 4s-9-1.800-9-4 4-4 9-4c2.300 0 4.400.400 6 1M18.500 5.500l.500 3.700-3.600.800" /></svg></div>;
 }
