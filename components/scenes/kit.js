@@ -54,7 +54,7 @@ export async function picture(url) {
 }
 
 // Sahnani ishga tushiradi. build(ctx) -> { frame(p, t, pointer), size?(w, h) }
-export async function mount(host, build, { progress, still }) {
+export async function mount(host, build, { progress, still, lost }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   let dpr = Math.min(devicePixelRatio || 1, Math.min(innerWidth, innerHeight) < 700 ? 1.8 : 2); renderer.setPixelRatio(dpr); renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 0.1, 400), ctx = { renderer, scene, camera, wide: true, w: 1, h: 1, still };
@@ -87,6 +87,8 @@ export async function mount(host, build, { progress, still }) {
     renderer.dispose(); renderer.forceContextLoss();
   }
   act = await build(ctx); if (dead) return dispose;
+  // Telefon xotirani bo'shatganda 3D uziladi: sahna qaytadan quriladi
+  renderer.domElement.addEventListener("webglcontextlost", () => { if (!dead) lost?.(); }, { signal: gone.signal });
   renderer.domElement.setAttribute("aria-hidden", "true"); host.append(renderer.domElement); fit(); await renderer.compileAsync(scene, camera); draw(0); ro.observe(host); io.observe(host);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = e.clientY / innerHeight * 2 - 1; } }, { signal: gone.signal, passive: true });
   return dispose;

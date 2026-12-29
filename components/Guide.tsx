@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Content } from "@/content";
 import { reduced } from "./useFilm";
 
-const START = 1900, REST = 5000; // ms: parda ochilgach boshlanadi, tegilgandan keyin shuncha tinch turilsa davom etadi
+const START = 1900, REST = 10000; // ms: parda ochilgach boshlanadi, tegilgandan keyin shuncha tinch turilsa davom etadi
 
 // Pastdagi yo'lboshchi. Hech narsa bosilmasa sahifa o'zi sekin suriladi, foydalanuvchi tekkan zahoti to'xtaydi
 export default function Guide({ c }: { c: Content }) {
@@ -26,6 +26,7 @@ export default function Guide({ c }: { c: Content }) {
       setAuto(true);
     }, ms); };
     rest.current = () => arm(REST);
+    const again = () => arm(REST); addEventListener("popstate", again); // "Orqaga" ham tegish hisoblanadi
     const hit = (e: Event) => {
       if (e.type === "pointerdown" || e.type === "touchstart") held = true; else if (e.type === "touchend" || e.type === "touchcancel") held = (e as TouchEvent).touches.length > 0;
       const el = e.target instanceof Element ? e.target : null; if (el && box.current?.contains(el) && el.closest("button")) return;
@@ -39,7 +40,7 @@ export default function Guide({ c }: { c: Content }) {
     };
     arm(START); const evs = ["wheel", "touchstart", "touchend", "touchcancel", "keydown", "pointerdown"] as const; evs.forEach((e) => addEventListener(e, hit, { passive: true }));
     const ups = ["pointerup", "pointercancel", "pointermove"] as const; ups.forEach((e) => addEventListener(e, free, { passive: true }));
-    return () => { clearTimeout(t); evs.forEach((e) => removeEventListener(e, hit)); ups.forEach((e) => removeEventListener(e, free)); };
+    return () => { clearTimeout(t); removeEventListener("popstate", again); evs.forEach((e) => removeEventListener(e, hit)); ups.forEach((e) => removeEventListener(e, free)); };
   }, []);
 
   useEffect(() => {
