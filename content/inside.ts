@@ -24,7 +24,7 @@ export const INSIDE: Record<InsideId, Inside> = {
   joyspace: {
     title: ["JoySpace ichida nima bor", "Что внутри JoySpace", "What’s inside JoySpace"],
     tabs: [
-      { phones: ["joy-home", "joy-map", "joy-pay"], name: ["Mijoz ilovasi", "Приложение клиента", "Customer app"],
+      { phones: ["joy-home", "joy-map", "joy-qr"], name: ["Mijoz ilovasi", "Приложение клиента", "Customer app"],
         items: [["Filiallar xaritada", "Филиалы на карте", "Branches on a map"], ["Kun, soat va davomiylik filtri", "Фильтр по дню, часу и длительности", "Filter by day, hour and duration"], ["Onlayn bron, darhol tasdiq", "Онлайн-бронь с мгновенным подтверждением", "Instant online booking"], ["1, 3, 6 va 12 oylik obuna", "Подписка на 1, 3, 6 и 12 месяцев", "1, 3, 6 and 12 month plans"]] },
       { name: ["Hamkor ilovasi", "Приложение партнёра", "Partner app"],
         items: [["Bugungi bronlar jadvali", "Расписание броней на сегодня", "Today’s booking schedule"], ["Kirishda QR skaner", "QR-сканер на входе", "QR scanner at the door"], ["Filial va xona qo‘shish", "Добавление филиалов и комнат", "Add branches and rooms"], ["Ish vaqti va dam olish kunlari", "Часы работы и выходные", "Opening hours and days off"]],
@@ -32,7 +32,7 @@ export const INSIDE: Record<InsideId, Inside> = {
           { kind: "cols", title: ["Soatlar bo‘yicha bandlik", "Загрузка по часам", "Occupancy by hour"], unit: PCT, x: ["9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"], data: [28, 46, 68, 74, 52, 63, 81, 88, 79, 60, 41, 25] },
           { kind: "parts", title: ["Bron holatlari", "Статусы броней", "Booking statuses"], rows: [[["Keldi", "Пришли", "Arrived"], 34], [["Kelmadi", "Не пришли", "No-show"], 4], [["Kutilmoqda", "Ожидаются", "Expected"], 11]] }] },
       { shot: "joy-dash", name: ["Admin panel", "Админ-панель", "Admin panel"],
-        items: [["Joylar, rasmlar va narxlar", "Места, фото и цены", "Venues, photos and prices"], ["Har joyga 0–50% chegirma", "Скидка 0–50% на каждое место", "0–50% discount per venue"], ["Obuna tariflari", "Тарифы подписки", "Subscription plans"], ["To‘lovlar va qaytarish", "Платежи и возвраты", "Payments and refunds"]] },
+        items: [["Joylar, rasmlar va narxlar", "Места, фото и цены", "Venues, photos and prices"], ["Bronlar va mijozlar", "Брони и клиенты", "Bookings and customers"], ["Obuna tariflari", "Тарифы подписки", "Subscription plans"], ["To‘lovlar va qaytarish", "Платежи и возвраты", "Payments and refunds"]] },
       { shot: "joy-an", name: ["Analitika", "Аналитика", "Analytics"],
         items: [["Mijozlar voronkasi", "Воронка клиентов", "Customer funnel"], ["Bandlik xaritasi", "Карта загрузки", "Occupancy heatmap"], ["Obunachilar ulushi", "Доля подписчиков", "Subscriber share"], ["Qayta bron ko‘rsatkichi", "Повторные брони", "Repeat bookings"]] },
     ] },
@@ -51,12 +51,25 @@ export const INSIDE: Record<InsideId, Inside> = {
   cora: {
     title: ["Cora ichida nima bor", "Что внутри Cora", "What’s inside Cora"],
     tabs: [
-      { shot: "cora-main", name: ["Ustanovkalar", "Установки", "Installations"],
-        items: [["Biznes, egasi va hudud", "Бизнес, владелец и регион", "Business, owner and region"], ["Qurilma va filiallar soni", "Число устройств и филиалов", "Devices and branches"], ["O‘rnatgan va mas’ul xodim", "Кто установил и кто отвечает", "Installer and owner"], ["14 kunlik sinov o‘zi boshlanadi", "14 дней теста стартуют сами", "14-day trial starts by itself"]] },
-      { shot: "cora-stat", name: ["Obuna va to‘lov", "Подписка и оплата", "Subscriptions"],
-        items: [["1, 3, 6, 9 va 12 oylik obuna", "Подписка на 1, 3, 6, 9 и 12 месяцев", "1, 3, 6, 9 and 12 month plans"], ["Muddatdan 3 kun oldin eslatma", "Напоминание за 3 дня до срока", "Reminder 3 days before expiry"], ["To‘lovni tasdiqlash va bekor qilish", "Подтверждение и отмена платежа", "Approve or cancel payments"], ["Qarzdorlar ro‘yxati", "Список должников", "Debtor list"]] },
-      { shot: "cora-lead", name: ["Lidlar", "Лиды", "Leads"],
-        items: [["Kanban doska", "Канбан-доска", "Kanban board"], ["Izoh va muloqot tarixi", "Комментарии и история общения", "Notes and contact history"], ["Mas’ul va vazifalar", "Ответственный и задачи", "Owners and tasks"], ["Lidni mijozga aylantirish", "Перевод лида в клиента", "Convert a lead to a customer"]] },
+      { shot: "cora-lead", name: ["Savdo va CRM", "Продажи и CRM", "Sales and CRM"],
+        items: [["Sotuv real vaqtda ko‘rinadi", "Продажи в реальном времени", "Sales in real time"], ["Mijozlar bazasi va lidlar", "База клиентов и лиды", "Customer base and leads"], ["Sotuv voronkasi", "Воронка продаж", "Sales funnel"], ["Sotuvchilar ishini baholash", "Оценка работы продавцов", "Sales staff performance"]] },
+      { name: ["Ombor va ta’minot", "Склад и снабжение", "Stock and supply"],
+        items: [["Tovar soni va holati real vaqtda", "Остатки и состояние товара онлайн", "Live stock levels and status"], ["Tovar tugashidan oldin ogohlantirish", "Предупреждение до того, как товар закончится", "Warnings before stock runs out"], ["Ta’minot nazorati", "Контроль снабжения", "Supply control"], ["Har bir tovarga markirovka", "Маркировка каждого товара", "Labelling for every item"]],
+        charts: [
+          { kind: "rows", title: ["Ombordagi qoldiq", "Остаток на складе", "Stock on hand"], unit: PCT, max: 100, rows: [[["Mebel", "Мебель", "Furniture"], 82], [["Maishiy texnika", "Бытовая техника", "Appliances"], 64], [["Aksessuarlar", "Аксессуары", "Accessories"], 47], [["Qadoq", "Упаковка", "Packaging"], 18]] },
+          { kind: "parts", title: ["Tovarlar holati", "Состояние товаров", "Stock status"], rows: [[["Yetarli", "Достаточно", "In stock"], 214], [["Kam qoldi", "Мало", "Low"], 23], [["Tugagan", "Закончились", "Out of stock"], 6]] }] },
+      { name: ["Ishlab chiqarish va logistika", "Производство и логистика", "Production and logistics"],
+        items: [["Xomashyodan tayyor mahsulotgacha", "От сырья до готового продукта", "From raw material to finished goods"], ["Har bir bosqich nazorati", "Контроль каждого этапа", "Every stage under control"], ["Yetkazib berishni real vaqtda kuzatish", "Доставка в реальном времени", "Live delivery tracking"], ["Buyurtmalar holati", "Статус заказов", "Order status"]],
+        charts: [
+          { kind: "funnel", title: ["Buyurtmalar bosqichlarda", "Заказы по этапам", "Orders by stage"], rows: [[["Xomashyo", "Сырьё", "Raw material"], 96], [["Ishlab chiqarish", "Производство", "Production"], 78], [["Tayyor", "Готово", "Finished"], 61], [["Yetkazildi", "Доставлено", "Delivered"], 54]] },
+          { kind: "cols", title: ["Yetkazib berish, 14 kun", "Доставка, 14 дней", "Deliveries, 14 days"], x: D14, data: [18, 22, 19, 25, 27, 24, 16, 21, 26, 28, 31, 29, 33, 30] }] },
+      { shot: "cora-stat", name: ["Moliya va hisobotlar", "Финансы и отчёты", "Finance and reports"],
+        items: [["Kunlik, haftalik, oylik va yillik hisobot", "Отчёты за день, неделю, месяц и год", "Daily, weekly, monthly and yearly reports"], ["Tushum va xarajatlar", "Выручка и расходы", "Revenue and expenses"], ["Qarzlar nazorati", "Контроль долгов", "Debt control"], ["Ko‘rsatkichlar prognozi", "Прогноз показателей", "Forecasts"]] },
+      { name: ["HR", "HR", "HR"],
+        items: [["Xodimlar samaradorligi", "Эффективность сотрудников", "Staff performance"], ["Maosh va foyda ulushi", "Зарплата и доля от прибыли", "Salary and profit share"], ["Har xodimga alohida huquqlar", "Права для каждого сотрудника", "Access rights for each person"], ["Vazifalar va jamoa chati", "Задачи и чат команды", "Tasks and team chat"]],
+        charts: [
+          { kind: "rows", title: ["Reja bajarilishi", "Выполнение плана", "Plan completion"], unit: PCT, max: 100, rows: [[["Savdo", "Продажи", "Sales"], 92], [["Ombor", "Склад", "Stock"], 87], [["Sex", "Цех", "Workshop"], 81], [["Yetkazish", "Доставка", "Delivery"], 76]] },
+          { kind: "parts", title: ["Vazifalar", "Задачи", "Tasks"], rows: [[["Bajarildi", "Готово", "Done"], 148], [["Jarayonda", "В работе", "In progress"], 37], [["Kechikdi", "Просрочено", "Overdue"], 9]] }] },
     ] },
   taskflow: {
     title: ["Task Flow ichida nima bor", "Что внутри Task Flow", "What’s inside Task Flow"],

@@ -10,16 +10,16 @@ const uz = {
   },
   guide: { play: "Avtomatik ko‘rish", stop: "To‘xtatish", next: "Pastda" },
   what: { note: "Ekran va grafiklardagi ma’lumotlar namuna." },
-  joyspace: { title: "Ish joyini topish va band qilish ilovasi.", lead: "Kovorking, ofis, kutubxona, choyxona va sport zallari.", beats: [
-    { title: "Obuna bitta. Joylar ko‘p.", text: "1, 3, 6 yoki 12 oylik obuna hamkor joylarda 50% gacha chegirma beradi." },
+  joyspace: { title: "Kovorkinglar uchun bitta obuna.", lead: "Joy topish, band qilish va kirish bitta ilovada.", beats: [
+    { title: "Obuna bitta. Joylar ko‘p.", text: "1, 3, 6 yoki 12 oyga olasiz va kerakli joyni tanlaysiz." },
     { title: "Bo‘sh joy xaritada.", text: "Bandlik real vaqtda ko‘rinadi. Yaqinini tanlaysiz va band qilasiz." },
-    { title: "Chegirma o‘zi hisoblanadi.", text: "To‘laysiz va joyga QR kod bilan kirasiz." }],
+    { title: "QR kod bilan kirasiz.", text: "Joyni band qilasiz, kelganda QR kodni ko‘rsatasiz." }],
     end: { title: "Uch tomon uchun uch ilova.", text: "Mijoz joy topadi, hamkor bandlikni yuritadi, admin hammasini kuzatadi." }, alt: "JoySpace ilovasi telefonda" },
   kovex: { title: "Xalqaro yuk tashish ilovasi.", lead: "Yuk egasi, haydovchi, tashuvchi kompaniya va ekspeditor uchun.", beats: [
     { title: "To‘rt tomon bir joyda.", text: "Yuk egasi, haydovchi, tashuvchi va ekspeditor." },
     { title: "Yo‘lda yordam bor.", text: "Haydovchi SOS tugmasini bosadi va turgan joyini yuboradi." },
     { title: "Yukni toping. Bron so‘rang.", text: "Yo‘nalish, vazn va narx bitta ro‘yxatda." }], alt: "KoveX Go yuk mashinasi kechki yo‘lda" },
-  cora: { title: "Mijoz, to‘lov va jamoani boshqarish tizimi.", lead: "Ustanovka, obuna, lid va yordam bitta joyda.", end: { title: "Cora nimani boshqaradi?" }, modules: ["Ustanovkalar", "Obuna va to‘lov", "Lidlar", "Yordam", "Chatlar", "Xarajatlar", "HR", "Analitika"], alt: "Cora tizimi noutbuk ekranida" },
+  cora: { title: "Savdo va ishlab chiqarishni avtomatlashtirish tizimi.", lead: "Chakana, ulgurji, onlayn va nasiya savdo, distributsiya va ishlab chiqarish uchun.", end: { title: "Cora nimani boshqaradi?" }, modules: ["Savdo", "CRM", "Ombor", "Ta’minot", "Ishlab chiqarish", "Logistika", "Moliya", "HR", "Analitika", "Markirovka"], alt: "Cora tizimi noutbuk ekranida" },
   taskflow: { title: "Butun kompaniya bitta dasturda.", lead: "Savdo, kassa, ombor, ishlab chiqarish, logistika, moliya va HR.", beats: [
     { title: "Savdo va CRM", text: "Tushum, reja, mijoz va bitimlar." },
     { title: "Kassa", text: "Skanerlash, to‘lov, chek va smena." },

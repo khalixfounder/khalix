@@ -11,16 +11,16 @@ const en: Content = {
   },
   guide: { play: "Auto-scroll", stop: "Stop", next: "Next" },
   what: { note: "Screens and charts show sample data." },
-  joyspace: { title: "An app to find and book a place to work.", lead: "Coworking spaces, offices, libraries, teahouses and gyms.", beats: [
-    { title: "One plan. Many places.", text: "A 1, 3, 6 or 12-month plan takes up to 50% off at partner locations." },
+  joyspace: { title: "One subscription for coworking spaces.", lead: "Find, book and enter with one app.", beats: [
+    { title: "One plan. Many places.", text: "Subscribe for 1, 3, 6 or 12 months and pick the place you need." },
     { title: "See what’s free on the map.", text: "Availability updates in real time. Pick the nearest spot and book it." },
-    { title: "The discount applies itself.", text: "Pay, then walk in with a QR code." }],
+    { title: "Walk in with a QR code.", text: "Book your spot and show the code when you arrive." }],
     end: { title: "Three apps, one for each side.", text: "Customers find a place, partners manage bookings, admins see everything." }, alt: "The JoySpace app on a phone" },
   kovex: { title: "An app for international freight.", lead: "For shippers, drivers, carriers and forwarders.", beats: [
     { title: "All four sides in one place.", text: "Cargo owners, drivers, carriers and forwarders." },
     { title: "Help on the road.", text: "The driver presses SOS and shares their location." },
     { title: "Find a load. Request it.", text: "Route, weight and price in a single list." }], alt: "A KoveX Go truck on an evening highway" },
-  cora: { title: "A system for customers, payments and teams.", lead: "Installations, subscriptions, leads and support in one place.", end: { title: "What does Cora manage?" }, modules: ["Installations", "Subscriptions", "Leads", "Support", "Chats", "Expenses", "HR", "Analytics"], alt: "The Cora system on a laptop screen" },
+  cora: { title: "A system that automates trade and production.", lead: "For retail, wholesale, online and instalment sales, distribution and manufacturing.", end: { title: "What does Cora manage?" }, modules: ["Sales", "CRM", "Stock", "Supply", "Production", "Logistics", "Finance", "HR", "Analytics", "Labelling"], alt: "The Cora system on a laptop screen" },
   taskflow: { title: "The whole company in one program.", lead: "Sales, tills, stock, production, logistics, finance and HR.", beats: [
     { title: "Sales and CRM", text: "Revenue, targets, customers and deals." },
     { title: "Till", text: "Scanning, payment, receipts and shifts." },

@@ -5,7 +5,7 @@ import { phone, PHONE, TAN, FOOT } from "./device";
 
 const PI = Math.PI, CAM = 9.4;
 export default async function build(ctx) {
-  ctx.framed = true; const { scene, camera, renderer } = ctx, shots = await Promise.all(["joy-home", "joy-map", "joy-pay"].map(n => picture(`/screens/${n}.webp`)));
+  ctx.framed = true; const { scene, camera, renderer } = ctx, shots = await Promise.all(["joy-home", "joy-map", "joy-qr"].map(n => picture(`/screens/${n}.webp`)));
   renderer.toneMappingExposure = 1.05;
   scene.environment = studioEnv(renderer, [[-5, 1, 2, 1.4, 9, 9, "#f3e4ff"], [5, 2, 1, 1, 9, 7, "#ffffff"], [0, 7, 0, 8, 2.5, 4, "#ffffff"], [3, -2, -6, 5, 5, 3, "#b04bd8"], [-4, 3, -6, 4, 4, 2.5, "#6b2bd0"], [0, -6, 2, 8, 2, 1.2, "#e7c26b"]], "#1c1026");
   const main = phone(shots[0]), left = phone(shots[0]), right = phone(shots[1]), all = [main, left, right]; scene.add(...all);
